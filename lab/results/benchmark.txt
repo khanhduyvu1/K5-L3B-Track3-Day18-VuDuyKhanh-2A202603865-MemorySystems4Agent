@@ -1,0 +1,46 @@
+# Day18 Track3 — Memory benchmark (offline, force_offline=True)
+
+## Standard benchmark (conversations.json)
+10 conversation · 101 lượt · 14 câu recall · compact threshold=600 token, keep=4 message
+
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 2781                | 16522                     | 0.000                  | 1.00               | 0                       | 0             |
+| Advanced | 2761                | 31345                     | 1.000                  | 4.96               | 653                     | 0             |
+
+Recall theo từng câu hỏi:
+
+| Conversation   | Câu hỏi recall                                                         | Baseline   | Advanced   |
+|----------------|------------------------------------------------------------------------|------------|------------|
+| conv-01        | Mình tên gì và đồ uống yêu thích là gì?                                | 0          | 1          |
+| conv-02        | Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.       | 0          | 1          |
+| conv-02        | Tên mình là gì và mình thích kiểu trả lời như thế nào?                 | 0          | 1          |
+| conv-03        | Hiện tại mình đang ở đâu?                                              | 0          | 1          |
+| conv-04        | Món ăn yêu thích của mình là gì và mình nuôi con gì?                   | 0          | 1          |
+| conv-05        | Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm ch… | 0          | 1          |
+| conv-06        | Hiện tại mình làm nghề gì và mình còn ở Huế không?                     | 0          | 1          |
+| conv-06        | Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?  | 0          | 1          |
+| conv-07        | Mình thích style trả lời như thế nào và hiện đang ở đâu?               | 0          | 1          |
+| conv-08        | Đồ uống và món ăn yêu thích của mình là gì?                            | 0          | 1          |
+| conv-08        | Hiện tại mình đang ở đâu và mình nuôi con gì?                          | 0          | 1          |
+| conv-09        | Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm k… | 0          | 1          |
+| conv-10        | Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uốn… | 0          | 1          |
+| conv-10        | Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.         | 0          | 1          |
+
+## Long-context stress benchmark (advanced_long_context.json)
+1 conversation · 16 lượt · 3 câu recall · compact threshold=600 token, keep=4 message
+
+| Agent    | Agent tokens only   | Prompt tokens processed   | Cross-session recall   | Response quality   | Memory growth (bytes)   | Compactions   |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline | 2773                | 23558                     | 0.000                  | 1.00               | 0                       | 0             |
+| Advanced | 2796                | 9898                      | 1.000                  | 5.00               | 388                     | 12            |
+
+Recall theo từng câu hỏi:
+
+| Conversation   | Câu hỏi recall                                                         | Baseline   | Advanced   |
+|----------------|------------------------------------------------------------------------|------------|------------|
+| stress-01      | Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơ… | 0          | 1          |
+| stress-01      | Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệ… | 0          | 1          |
+| stress-01      | Nhắc lại giúp mình tên và style trả lời mình thích trong stress test … | 0          | 1          |
+
+Ghi chú: token là ước lượng ceil(ký tự/4) dùng chung cho mọi bộ đếm, không phải hoá đơn API. Recall so khớp chuỗi (NFC + casefold); quality là heuristic offline 0–5 (xem heuristic_quality).
