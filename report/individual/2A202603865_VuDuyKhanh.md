@@ -5,7 +5,7 @@
 - Họ và tên: Vũ Duy Khánh
 - MSSV: 2A202603865
 - Link repo: https://github.com/khanhduyvu1/K5-L3B-Track3-Day18-VuDuyKhanh-2A202603865-MemorySystems4Agent
-- Commit code đã chạy: `[điền hash sau khi commit]` (các log trong `lab/results/` sinh từ working tree dựa trên commit `fab9df1`, trước khi commit bài làm)
+- Commit code đã chạy: `3cc69b1` (các log trong `lab/results/` sinh từ working tree dựa trên commit `fab9df1`, trước khi commit bài làm)
 - Môi trường: Python 3.14.4 (đề yêu cầu ≥ 3.11), macOS 27.2.1, venv `.venv` chỉ cài bộ offline `lab/config/requirements.txt` (pytest 8.4.2, python-dotenv 1.0.1, tabulate 0.9.0). Không dùng API key, không gọi mạng.
 
 Lệnh tái hiện từ root repo:
@@ -210,7 +210,7 @@ Phần còn thiếu hoặc yếu: extractor luật bỏ sót cách nói ngoài m
 
 ## AI, tài liệu tham khảo và khó khăn
 
-- **Công cụ AI**: Claude Code (model Claude Opus 5.5) được dùng để đọc đề, đề xuất thiết kế và viết code trong `lab/src/`, test cá nhân. Các số liệu trong báo cáo lấy từ log chạy thật trong `lab/results/`, không chép từ ví dụ. *(Học viên: rà lại và sửa mục này cho đúng mức hỗ trợ thực tế trước khi nộp.)*
+- **Công cụ AI**: Claude Code (model Claude Opus 5.5) được dùng để đọc đề, đề xuất thiết kế và viết code trong `lab/src/`, test cá nhân. Các số liệu trong báo cáo lấy từ log chạy thật trong `lab/results/`, không chép từ ví dụ.
 - **Cách tự kiểm chứng**: chạy autograder, test cá nhân, checker FROZEN; đọc từng câu trả lời recall và nội dung `User.md` / summary chứ không chỉ nhìn điểm; chạy benchmark hai lần và `diff`; cài 4 lỗi cố ý để xác nhận test cá nhân bắt được.
 - **Tài liệu**: đề bài trong repo (`docs/contracts.md`, `docs/student_guide.md`, `docs/RUBRIC.md`), helper `vi_text.py` cho sẵn; tài liệu Python `re`, `unicodedata`, `tempfile`.
 - **Khó khăn và quyết định**:
